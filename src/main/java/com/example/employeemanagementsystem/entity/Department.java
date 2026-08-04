@@ -1,0 +1,83 @@
+package com.example.employeemanagementsystem.entity;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
+@Entity
+@Table(name = "departments")
+public class Department {
+
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id;
+	
+	private String departmentName;
+	
+	private String departmentCode;
+	
+	private String departmentLocation;
+	
+	@JsonManagedReference
+	@OneToMany(mappedBy = "department", cascade = CascadeType.ALL)
+	private List<Employee> employees = new ArrayList<>();
+	
+	public Department() {
+		
+	}
+	
+	public Department(Long id, String departmentName, String departmentCode, String departmentLocation) {
+		this.id = id;
+		this.departmentName = departmentName;
+		this.departmentCode = departmentCode;
+		this.departmentLocation = departmentLocation;
+	}
+	
+	public Long getId() {
+		return id;
+	}
+	
+	public void setId(Long id) {
+		this.id = id;
+	}
+	
+	public String getDepartmentName() {
+		return departmentName;
+	}
+	
+	public void setDepartmentName(String departmentName) {
+		this.departmentName = departmentName;
+	}
+	
+	public String getDepartmentCode() {
+		return departmentCode;
+	}
+	
+	public void setDepartmentCode(String departmentCode) {
+		this.departmentCode = departmentCode;
+	}
+	
+	public String getDepartmentLocation() {
+		return departmentLocation;
+	}
+	
+	public void setDepartmentLocation(String departmentLocation) {
+		this.departmentLocation = departmentLocation;
+	}
+	
+	public List<Employee> getEmployees() {
+	    return employees;
+	}
+
+	public void setEmployees(List<Employee> employees) {
+	    this.employees = employees;
+	}
+}
