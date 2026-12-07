@@ -31,10 +31,26 @@ public class SecurityConfig {
 		.csrf(csrf -> csrf.disable())
 		.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 		.authorizeHttpRequests(auth -> auth
+				// Frontend pages - Public Access
+				.requestMatchers(
+					    "/",
+					    "/index.html",
+					    "/login.html",
+					    "/register.html",
+					    "/dashboard.html",
+					    "/employees.html",
+					    "/employee-form.html",
+					    "/css/**",
+					    "/js/**",
+					    "/favicon.ico"
+					).permitAll()
 				.requestMatchers("/api/users/register", "/api/users/login").permitAll()
 				
 				//GET request -> USER and ADMIN both
 				.requestMatchers(HttpMethod.GET, "/api/employees/**")
+				.hasAnyRole("USER", "ADMIN")
+				
+				.requestMatchers(HttpMethod.GET, "/api/departments/**")
 				.hasAnyRole("USER", "ADMIN")
 				
 				//POST request - only ADMIN

@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMS - Employees</title>
+
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/employees.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2>EMS</h2>
+
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="employees.html" class="active">Employees</a>
+                <a href="employee-form.html">Add Employee</a>
+            </nav>
+
+            <button id="logoutButton">Logout</button>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <h1>Employee Management</h1>
+            </header>
+
+            <section class="employee-section">
+
+                <div class="employee-header">
+                    <div>
+                        <h2>All Employees</h2>
+                        <p>Manage your employee records</p>
+                    </div>
+
+                    <a href="employee-form.html" class="add-button">
+                        + Add Employee
+                    </a>
+                </div>
+
+                <!-- Search -->
+                <div class="search-container">
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search employee by name..."
+                    >
+
+                    <button id="searchButton">Search</button>
+                </div>
+
+                <!-- Employee Table -->
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Salary</th>
+                                <th>Department</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="employeeTableBody">
+
+                            <tr>
+                                <td colspan="6">Loading employees...</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination">
+
+                    <button id="previousButton">Previous</button>
+
+                    <span id="pageInfo">Page 1</span>
+
+                    <button id="nextButton">Next</button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/employees.js"></script>
+
+</body>
+</html>
+
+

@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Management System</title>
+     <link rel="stylesheet" href="css/style.css">
+      <link rel="icon" href="data:,">
+</head>
+
+<body>
+
+    <h1>Employee Management System</h1>
+
+    <h2>Login</h2>
+
+    
+<form id="loginForm">
+
+    <label for="username">Username:</label>
+
+    <input
+        type="text"
+        id="username"
+        placeholder="Enter username"
+        required
+    >
+
+    <label for="password">Password:</label>
+
+    <input
+        type="password"
+        id="password"
+        placeholder="Enter password"
+        required
+    >
+
+    <button type="submit">Login</button>
+
+</form>
+
+<div class="employee-info">
+    <p>Employee: Rahul</p>
+    <p>Employee: Amit</p>
+    <p>Employee: Priya</p>
+</div>
+
+<h3 id="result"></h3>
+
+<h2>Employee List</h2>
+<div id="employeeListOutput"></div>
+
+<button id="welcomeButton">Click Me</button>
+
+<h3 id="welcomeMessage"></h3>
+
+<h2>Employee List</h2>
+<div id="employeeContainer"></div>
+
+<input type="text" id="newEmployeeName" placeholder="Enter employee name">
+
+<button id="addEmployeeButton">Add Employee</button>
+
+<div id="dynamicEmployeeList"></div>
+
+<div id="dynamicEmployeeList">
+    <p>Rahul <button class="deleteEmployeeButton">Delete</button></p>
+    <p>Amit <button class="deleteEmployeeButton">Delete</button></p>
+    <p>Priya <button class="deleteEmployeeButton">Delete</button></p>
+</div>
+
+
+<h2>Employee Details</h2>
+
+<input type="text" id="employeeName" placeholder="Enter Name">
+
+<input type="email" id="employeeEmail" placeholder="Enter Email">
+
+<input type="number" id="employeeSalary" placeholder="Enter Salary">
+
+<button id="showEmployeeButton">Show Employee Details</button>
+
+<h3 id="employeeDetailsOutput"></h3>
+
+
+<h2>Live Employee Name Preview</h2>
+
+<input
+    type="text"
+    id="liveEmployeeName"
+    placeholder="Enter employee name">
+
+<h3 id="liveNameOutput"></h3>
+
+
+<h2>Select Employee Department</h2>
+
+<select id="employeeDepartment">
+    <option value="">Select Department</option>
+    <option value="IT">IT</option>
+    <option value="HR">HR</option>
+    <option value="Finance">Finance</option>
+    <option value="Sales">Sales</option>
+</select>
+
+<h3 id="departmentOutput"></h3>
+
+
+<h2>Employee Registration Form</h2>
+
+<form id="employeeRegistrationForm">
+
+    <label>Employee Name:</label>
+    <input type="text" id="registrationName" name="name" required>
+
+    <br><br>
+
+    <label>Email:</label>
+    <input type="email" id="registrationEmail" name="email" required>
+
+    <br><br>
+
+    <label>Salary:</label>
+    <input type="number" id="registrationSalary" name="salary" min="1" required>
+
+    <br><br>
+
+    <button type="submit">Register Employee</button>
+
+</form>
+
+<h2>Employee Records</h2>
+
+<table border="1" cellpadding="10">
+
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Salary</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody id="employeeTableBody">
+    </tbody>
+
+</table>
+
+<h3 id="registrationOutput"></h3>
+    
+<script src="./js/script.js"></script>
+</body>
+
+</html>
