@@ -46,6 +46,11 @@ loginForm.addEventListener("submit", async function(event) {
         }
 
         localStorage.setItem("token", data.token);
+		// Decode JWT Token
+		const payload = JSON.parse(atob(data.token.split(".")[1]));
+
+		// Store User Role
+		localStorage.setItem("role", payload.role);
 
         loginMessage.innerText = "Login successful!";
 

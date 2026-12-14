@@ -46,18 +46,29 @@ public class UserServiceImpl implements UserService {
 		return UserMapper.mapToUserResponseDto(savedUser);
 	}
 	
-	@Override
-	public LoginResponseDto login(LoginRequestDto loginRequestDto) {
 
-	    authenticationManager.authenticate(
-	            new UsernamePasswordAuthenticationToken(
-	                    loginRequestDto.getUsername(),
-	                    loginRequestDto.getPassword()));
+@Override
+public LoginResponseDto login(LoginRequestDto loginRequestDto) {
 
-	    String token = jwtService.generateToken(loginRequestDto.getUsername());
+    authenticationManager.authenticate(
+            new UsernamePasswordAuthenticationToken(
+                    loginRequestDto.getUsername(),
+                    loginRequestDto.getPassword()
+            )
+    );
 
-	    return new LoginResponseDto(token);
-	}
+    User user = userRepository.findByUsername(
+            loginRequestDto.getUsername()
+    ).orElseThrow(() -> new RuntimeException("User not found"));
+
+    String token = jwtService.generateToken(
+            user.getUsername(),
+            user.getRole()
+    );
+
+    return new LoginResponseDto(token);
+}
+
 }
 
 

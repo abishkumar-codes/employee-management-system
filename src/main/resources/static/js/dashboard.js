@@ -1,4 +1,14 @@
+// Check User Role
+const dashboardRole = localStorage.getItem("role");
 
+// Get Add Employee Link
+const dashboardAddEmployeeLink =
+    document.getElementById("addEmployeeLink");
+
+// Show Add Employee link only for ADMIN
+if (dashboardRole !== "ADMIN") {
+    dashboardAddEmployeeLink.style.display = "none";
+}
 // Step 1: Check JWT token
 
 const token = localStorage.getItem("token");
@@ -16,6 +26,7 @@ const logoutButton = document.getElementById("logoutButton");
 logoutButton.addEventListener("click", function() {
 
     localStorage.removeItem("token");
+    localStorage.removeItem("role");
 
     window.location.href = "login.html";
 

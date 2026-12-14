@@ -1,0 +1,54 @@
+
+.department-container {
+    background: #ffffff;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.department-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.department-header h2 {
+    margin: 0;
+}
+
+#addDepartmentButton {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#addDepartmentButton:hover {
+    background: #1d4ed8;
+}
+
+.department-container table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.department-container th,
+.department-container td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.department-container th {
+    background: #f3f4f6;
+    font-weight: 600;
+}
+
+.department-container tr:hover {
+    background: #f9fafb;
+}

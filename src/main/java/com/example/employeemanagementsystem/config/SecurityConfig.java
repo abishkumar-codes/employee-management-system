@@ -40,6 +40,8 @@ public class SecurityConfig {
 					    "/dashboard.html",
 					    "/employees.html",
 					    "/employee-form.html",
+					    "/departments.html",
+					    "/department-form.html",
 					    "/css/**",
 					    "/js/**",
 					    "/favicon.ico"

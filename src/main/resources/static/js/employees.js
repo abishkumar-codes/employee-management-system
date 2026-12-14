@@ -1,36 +1,83 @@
 
 // Step 1: Check JWT Token
-
 const employeeToken = localStorage.getItem("token");
+const employeeRole = localStorage.getItem("role");
 
 if (!employeeToken) {
     window.location.href = "login.html";
 }
 
 // Step 2: Logout Functionality
-
 const employeeLogoutButton = document.getElementById("logoutButton");
 
 employeeLogoutButton.addEventListener("click", function() {
     localStorage.removeItem("token");
+	localStorage.removeItem("role");
     window.location.href = "login.html";
 });
 
 // Step 3: HTML Elements
-
 const employeeTableBody = document.getElementById("employeeTableBody");
 const previousButton = document.getElementById("previousButton");
 const nextButton = document.getElementById("nextButton");
 const pageInfo = document.getElementById("pageInfo");
 
-// Step 4: Pagination Variables
+const searchInput = document.getElementById("searchInput");
+const searchButton = document.getElementById("searchButton");
 
+// Step 4: Pagination Variables
 let currentPage = 0;
 const pageSize = 5;
 let totalPages = 0;
 
-// Step 5: Fetch Employees
+// Step 5: Display Employees
+function displayEmployees(employees) {
 
+    employeeTableBody.innerHTML = "";
+
+    if (employees.length === 0) {
+        employeeTableBody.innerHTML = `
+            <tr>
+                <td colspan="6">No employees found</td>
+            </tr>
+        `;
+        return;
+    }
+
+    employees.forEach(function(employee) {
+
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${employee.id}</td>
+            <td>${employee.name}</td>
+            <td>${employee.email}</td>
+            <td>${employee.salary}</td>
+            <td>${employee.departmentName}</td>
+			<td>
+			    ${
+			        employeeRole === "ADMIN"
+			        ? `
+			            <button class="edit-button"
+			                onclick="editEmployee(${employee.id})">
+			                Edit
+			            </button>
+
+			            <button class="delete-button"
+			                onclick="deleteEmployee(${employee.id})">
+			                Delete
+			            </button>
+			          `
+			        : "View Only"
+			    }
+			</td>
+        `;
+
+        employeeTableBody.appendChild(row);
+    });
+}
+
+// Step 6: Fetch Employees
 async function fetchEmployees() {
 
     try {
@@ -51,52 +98,13 @@ async function fetchEmployees() {
 
         const data = await response.json();
 
-        employeeTableBody.innerHTML = "";
-
         totalPages = data.totalPages;
 
-        if (data.content.length === 0) {
-
-            employeeTableBody.innerHTML = `
-                <tr>
-                    <td colspan="6">No employees found</td>
-                </tr>
-            `;
-
-        } else {
-
-            data.content.forEach(function(employee) {
-
-                const row = document.createElement("tr");
-
-                row.innerHTML = `
-                    <td>${employee.id}</td>
-                    <td>${employee.name}</td>
-                    <td>${employee.email}</td>
-                    <td>${employee.salary}</td>
-					<td>${employee.departmentName}</td>
-					<td>
-					    <button class="edit-button"
-					        onclick="editEmployee(${employee.id})">
-					        Edit
-					    </button>
-					</td>
-                `;
-
-                employeeTableBody.appendChild(row);
-
-            });
-
-        }
-
-        // Update page information
+        displayEmployees(data.content);
 
         pageInfo.innerText = `Page ${currentPage + 1} of ${totalPages}`;
 
-        // Disable buttons when required
-
         previousButton.disabled = currentPage === 0;
-
         nextButton.disabled = currentPage >= totalPages - 1;
 
     } catch (error) {
@@ -108,50 +116,28 @@ async function fetchEmployees() {
                 <td colspan="6">Unable to load employees</td>
             </tr>
         `;
-
     }
-
 }
 
-// Step 6: Next Button
-
+// Step 7: Next Button
 nextButton.addEventListener("click", function() {
 
     if (currentPage < totalPages - 1) {
-
         currentPage++;
-
         fetchEmployees();
-
     }
-
 });
 
-// Step 7: Previous Button
-
+// Step 8: Previous Button
 previousButton.addEventListener("click", function() {
 
     if (currentPage > 0) {
-
         currentPage--;
-
         fetchEmployees();
-
     }
-
 });
 
-// Step 8: Initial API Call
-
-fetchEmployees();
-
-// Search HTML Elements
-
-const searchInput = document.getElementById("searchInput");
-const searchButton = document.getElementById("searchButton");
-
-// Search Employees Function
-
+// Step 9: Search Employees
 async function searchEmployees() {
 
     const name = searchInput.value.trim();
@@ -180,43 +166,7 @@ async function searchEmployees() {
 
         const employees = await response.json();
 
-        employeeTableBody.innerHTML = "";
-
-        if (employees.length === 0) {
-
-            employeeTableBody.innerHTML = `
-                <tr>
-                    <td colspan="6">No employees found</td>
-                </tr>
-            `;
-
-        } else {
-
-            employees.forEach(function(employee) {
-
-                const row = document.createElement("tr");
-
-                row.innerHTML = `
-                    <td>${employee.id}</td>
-                    <td>${employee.name}</td>
-                    <td>${employee.email}</td>
-                    <td>${employee.salary}</td>
-					<td>${employee.departmentName}</td>
-					<td>
-					    <button class="edit-button"
-					        onclick="editEmployee(${employee.id})">
-					        Edit
-					    </button>
-					</td>
-                `;
-
-                employeeTableBody.appendChild(row);
-
-            });
-
-        }
-
-        // Hide pagination during search
+        displayEmployees(employees);
 
         pageInfo.innerText = `Search Results: ${employees.length}`;
 
@@ -232,16 +182,59 @@ async function searchEmployees() {
                 <td colspan="6">Unable to search employees</td>
             </tr>
         `;
-
     }
-
 }
-
-// Search Button Click
 
 searchButton.addEventListener("click", searchEmployees);
 
-
+// Step 10: Edit Employee
 window.editEmployee = function(employeeId) {
+
     window.location.href = "employee-form.html?id=" + employeeId;
 };
+
+// Step 11: Delete Employee
+window.deleteEmployee = async function(employeeId) {
+
+    const confirmDelete = confirm(
+        "Are you sure you want to delete this employee?"
+    );
+
+    if (!confirmDelete) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            "/api/employees/" + employeeId,
+            {
+                method: "DELETE",
+                headers: {
+                    "Authorization": "Bearer " + employeeToken
+                }
+            }
+        );
+
+        if (response.status === 403) {
+            throw new Error("Access denied. Admin role is required.");
+        }
+
+        if (!response.ok) {
+            throw new Error("Unable to delete employee");
+        }
+
+        alert("Employee deleted successfully!");
+
+        // Refresh current page
+        fetchEmployees();
+
+    } catch (error) {
+
+        alert(error.message);
+        console.error("Delete Error:", error);
+    }
+};
+
+// Step 12: Initial API Call
+fetchEmployees();

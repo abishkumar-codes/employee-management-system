@@ -23,15 +23,18 @@ public class JwtService {
     	return Keys.hmacShaKeyFor(SECRET_KEY.getBytes());
     }
   
-    public String generateToken(String username) {
 
-        return Jwts.builder()
-                .subject(username)
-                .issuedAt(new Date())
-                .expiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60))
-                .signWith(getSignInKey(), SignatureAlgorithm.HS256)
-                .compact();
-    }
+public String generateToken(String username, String role) {
+
+    return Jwts.builder()
+            .subject(username)
+            .claim("role", role)
+            .issuedAt(new Date())
+            .expiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60))
+            .signWith(getSignInKey(), SignatureAlgorithm.HS256)
+            .compact();
+}
+
     
     public String extractUsername(String token) {
         return extractClaim(token, Claims::getSubject);
